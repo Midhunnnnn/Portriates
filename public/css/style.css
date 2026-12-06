@@ -207,8 +207,10 @@ a:hover {
     radial-gradient(ellipse 45% 120% at 14% 50%, rgba(198, 164, 92, 0.09) 0%, rgba(198, 164, 92, 0) 70%),
     radial-gradient(ellipse 42% 120% at 86% 50%, rgba(150, 117, 54, 0.08) 0%, rgba(150, 117, 54, 0) 70%),
     linear-gradient(180deg, rgba(20, 19, 17, 0.52) 0%, rgba(13, 14, 16, 0.38) 100%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(135%);
+  backdrop-filter: blur(12px) saturate(135%);
+  transform: translateZ(0);
+  will-change: transform;
   border-bottom: none;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   padding: 12px 0;
@@ -545,6 +547,8 @@ a:hover {
   opacity: 0.85;
   pointer-events: none;
   z-index: 0;
+  transform: translateZ(0);
+  will-change: transform;
 }
 
 .hero-video-overlay {

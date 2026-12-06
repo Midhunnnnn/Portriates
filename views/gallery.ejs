@@ -30,7 +30,7 @@
                 <% artworks.forEach(art=> { %>
                   <div class="art-card" data-id="<%= art.id %>">
                     <div class="art-media-wrapper">
-                      <img src="<%= art.image_url %>" alt="<%= art.title %>" class="art-img" loading="lazy">
+                      <img src="<%= art.image_url %>" alt="<%= art.title %>" class="art-img" loading="lazy" decoding="async">
                       <div class="art-overlay">
                         <button class="btn-quick-view" onclick="openArtworkModal('<%= art._id %>')"
                           title="Inspect Detailing">

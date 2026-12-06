@@ -145,9 +145,20 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
-    // Hover preview glide & smooth return + save position on click for next page glide
+    // Hover preview glide, prefetch target page on hover, & save position on click
+    const prefetched = new Set();
     navLinks.forEach((link) => {
-      link.addEventListener('mouseenter', () => moveIndicatorTo(link));
+      link.addEventListener('mouseenter', () => {
+        moveIndicatorTo(link);
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('/') && !prefetched.has(href)) {
+          prefetched.add(href);
+          const pf = document.createElement('link');
+          pf.rel = 'prefetch';
+          pf.href = href;
+          document.head.appendChild(pf);
+        }
+      });
       link.addEventListener('click', () => {
         const currentActive = navMenu.querySelector('.nav-link.active') || link;
         try {
