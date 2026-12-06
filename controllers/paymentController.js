@@ -81,10 +81,9 @@ exports.postProcessPayment = async (req, res) => {
 
     if (isUiOnlyShowcaseWithoutDb()) {
       saveDemoOrderCookie(res, order);
-      return res.redirect(`/billing/receipt/${order.order_number}`);
+    } else {
+      await order.save();
     }
-
-    await order.save();
 
     let pdfBuffer = null;
     try {

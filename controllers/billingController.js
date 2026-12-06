@@ -55,7 +55,9 @@ exports.downloadReceiptPDF = async (req, res) => {
 exports.resendReceiptEmail = async (req, res) => {
   try {
     const { orderNumber } = req.params;
-    const order = await Order.findOne({ order_number: orderNumber });
+    const order = isUiOnlyShowcaseWithoutDb()
+      ? readDemoOrderCookie(req, orderNumber)
+      : await Order.findOne({ order_number: orderNumber });
 
     if (!order) {
       return res.redirect(`/billing/receipt/${orderNumber}?error=Order not found`);
