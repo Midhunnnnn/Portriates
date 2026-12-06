@@ -85,8 +85,50 @@ function isUiOnlyShowcaseWithoutDb() {
   return Boolean(process.env.VERCEL && !process.env.MONGODB_URI);
 }
 
+function parseCookies(cookieHeader = '') {
+  const out = {};
+  if (!cookieHeader) return out;
+  cookieHeader.split(';').forEach((part) => {
+    const idx = part.indexOf('=');
+    if (idx > -1) {
+      const k = part.slice(0, idx).trim();
+      const v = part.slice(idx + 1).trim();
+      if (k) out[k] = decodeURIComponent(v);
+    }
+  });
+  return out;
+}
+
+function saveDemoOrderCookie(res, orderObj) {
+  const payload = Buffer.from(JSON.stringify(orderObj), 'utf8').toString('base64url');
+  const isHttps = Boolean(
+    res.req && (res.req.secure || res.req.headers['x-forwarded-proto'] === 'https')
+  );
+  res.cookie('demo_order', payload, {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: isHttps,
+    path: '/',
+    maxAge: 24 * 60 * 60 * 1000
+  });
+}
+
+function readDemoOrderCookie(req, orderNumber) {
+  try {
+    const cookies = parseCookies(req.headers && req.headers.cookie);
+    if (!cookies.demo_order) return null;
+    const order = JSON.parse(Buffer.from(cookies.demo_order, 'base64url').toString('utf8'));
+    if (order && String(order.order_number) === String(orderNumber)) {
+      return order;
+    }
+  } catch (_) {}
+  return null;
+}
+
 module.exports = {
   FALLBACK_ARTWORKS,
-  isUiOnlyShowcaseWithoutDb
+  isUiOnlyShowcaseWithoutDb,
+  saveDemoOrderCookie,
+  readDemoOrderCookie
 };
 

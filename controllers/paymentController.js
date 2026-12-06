@@ -1,11 +1,14 @@
 const Order = require('../models/Order');
 const { generateOrderReceiptPDF } = require('../utils/pdfGenerator');
 const { sendOrderConfirmationEmail, sendAdminNewOrderAlert } = require('../config/mailer');
+const { isUiOnlyShowcaseWithoutDb, readDemoOrderCookie, saveDemoOrderCookie } = require('../config/fallbackArtworks');
 
 exports.getCheckout = async (req, res) => {
   try {
     const { orderNumber } = req.params;
-    const order = await Order.findOne({ order_number: orderNumber });
+    const order = isUiOnlyShowcaseWithoutDb()
+      ? readDemoOrderCookie(req, orderNumber)
+      : await Order.findOne({ order_number: orderNumber });
 
     if (!order) {
       return res.status(404).render('partials/alerts', {
@@ -40,7 +43,9 @@ exports.postProcessPayment = async (req, res) => {
       upi_id
     } = req.body;
 
-    const order = await Order.findOne({ order_number: orderNumber });
+    const order = isUiOnlyShowcaseWithoutDb()
+      ? readDemoOrderCookie(req, orderNumber)
+      : await Order.findOne({ order_number: orderNumber });
     if (!order) {
       return res.status(404).send('Order not found');
     }
@@ -73,6 +78,11 @@ exports.postProcessPayment = async (req, res) => {
     order.payment_status = paymentStatus;
     order.transaction_id = transactionId;
     order.order_status = orderStatus;
+
+    if (isUiOnlyShowcaseWithoutDb()) {
+      saveDemoOrderCookie(res, order);
+      return res.redirect(`/billing/receipt/${order.order_number}`);
+    }
 
     await order.save();
 

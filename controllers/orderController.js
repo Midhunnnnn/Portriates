@@ -1,5 +1,6 @@
 const Order = require('../models/Order');
 const User = require('../models/User');
+const { isUiOnlyShowcaseWithoutDb, saveDemoOrderCookie } = require('../config/fallbackArtworks');
 
 function calculateOrderPrice(medium, size, numFaces = 1, frameType = 'Unframed') {
   let basePrice = 1800; // Default A4 Graphite
@@ -57,7 +58,7 @@ exports.getGiveOrder = async (req, res) => {
       pincode: ''
     };
 
-    if (req.session && req.session.userId) {
+    if (!isUiOnlyShowcaseWithoutDb() && req.session && req.session.userId) {
       const user = await User.findById(req.session.userId);
       if (user) {
         userDetails = {
@@ -164,6 +165,38 @@ exports.postGiveOrder = async (req, res) => {
 
     const referencePhotoPath = `/uploads/orders/${req.file.filename}`;
     const pricing = calculateOrderPrice(portrait_medium, portrait_size, num_faces, frame_type);
+
+    if (isUiOnlyShowcaseWithoutDb()) {
+      const demoOrder = {
+        order_number: Order.generateOrderNumber(),
+        customer_name: customer_name.trim(),
+        customer_email: customer_email.toLowerCase().trim(),
+        customer_phone: customer_phone.trim(),
+        shipping_address: shipping_address.trim(),
+        city: city.trim(),
+        state: state ? state.trim() : '',
+        pincode: pincode.trim(),
+        portrait_medium,
+        portrait_size,
+        num_faces: parseInt(num_faces, 10) || 1,
+        frame_type,
+        special_instructions: special_instructions || '',
+        reference_photo: referencePhotoPath,
+        base_price: pricing.basePrice,
+        frame_price: pricing.framePrice,
+        faces_extra: pricing.facesExtra,
+        shipping_charge: pricing.shippingCharge,
+        tax_amount: pricing.taxAmount,
+        total_amount: pricing.totalAmount,
+        payment_method: 'Pending',
+        payment_status: 'Unpaid',
+        order_status: 'Pending',
+        created_at: new Date().toISOString()
+      };
+      saveDemoOrderCookie(res, demoOrder);
+      return res.redirect(`/payment/checkout/${demoOrder.order_number}`);
+    }
+
     const userId = (req.session && req.session.userId && req.session.userId.length === 24) ? req.session.userId : null;
 
     const newOrder = await Order.create({

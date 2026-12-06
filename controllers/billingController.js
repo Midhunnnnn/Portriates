@@ -1,11 +1,14 @@
 const Order = require('../models/Order');
 const { generateOrderReceiptPDF } = require('../utils/pdfGenerator');
 const { sendOrderConfirmationEmail } = require('../config/mailer');
+const { isUiOnlyShowcaseWithoutDb, readDemoOrderCookie } = require('../config/fallbackArtworks');
 
 exports.getReceipt = async (req, res) => {
   try {
     const { orderNumber } = req.params;
-    const order = await Order.findOne({ order_number: orderNumber });
+    const order = isUiOnlyShowcaseWithoutDb()
+      ? readDemoOrderCookie(req, orderNumber)
+      : await Order.findOne({ order_number: orderNumber });
 
     if (!order) {
       return res.status(404).render('partials/alerts', {
@@ -29,7 +32,9 @@ exports.getReceipt = async (req, res) => {
 exports.downloadReceiptPDF = async (req, res) => {
   try {
     const { orderNumber } = req.params;
-    const order = await Order.findOne({ order_number: orderNumber });
+    const order = isUiOnlyShowcaseWithoutDb()
+      ? readDemoOrderCookie(req, orderNumber)
+      : await Order.findOne({ order_number: orderNumber });
 
     if (!order) {
       return res.status(404).send('Invoice not found');
