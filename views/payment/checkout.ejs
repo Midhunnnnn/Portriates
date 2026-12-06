@@ -150,7 +150,7 @@
                         <p class="upi-instruction">Scan with any UPI app on your phone, or enter your UPI ID below for a collect request:</p>
                         <div class="upi-input-row">
                           <input type="text" name="upi_id" placeholder="yourname@okhdfcbank" class="form-control">
-                          <button type="button" class="btn btn-sm btn-outline-gold" onclick="alert('UPI Collect Request simulated! Click Pay to confirm.')">Verify VPA</button>
+                          <button type="button" class="btn btn-sm btn-outline-gold" id="btnVerifyUpi">Verify VPA</button>
                         </div>
                       </div>
                     </div>
@@ -339,6 +339,26 @@
     </form>
   </div>
 </main>
+
+<!-- Payment Maintenance Popup Modal -->
+<div class="modal-backdrop" id="paymentMaintenanceModal" role="dialog" aria-modal="true" aria-labelledby="pmMaintTitle">
+  <div class="modal-box" style="max-width: 460px; padding: 32px 28px; text-align: center;">
+    <button type="button" class="modal-close-btn" id="pmMaintCloseBtn" aria-label="Close popup">&times;</button>
+    <div style="width: 56px; height: 56px; margin: 0 auto 16px; border-radius: 6px; background: var(--gold-glow); border: 1px solid var(--gold-primary); display: flex; align-items: center; justify-content: center; color: var(--gold-primary); font-size: 24px;">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+    <h3 id="pmMaintTitle" style="font-size: 20px; margin-bottom: 10px;">Payment Gateways Under Maintenance</h3>
+    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.65; margin-bottom: 24px;">
+      Please select <strong class="text-gold">Cash on Delivery</strong> for now. Our online payment gateways are currently under maintenance.
+    </p>
+    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+      <button type="button" class="btn btn-gold" id="btnSwitchToCod">
+        <i class="fa-solid fa-hand-holding-dollar"></i> Switch to Cash on Delivery
+      </button>
+      <button type="button" class="btn btn-outline-light" id="btnDismissMaint">Close</button>
+    </div>
+  </div>
+</div>
 
 <script src="/js/payment.js"></script>
 

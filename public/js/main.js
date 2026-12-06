@@ -1,6 +1,52 @@
 // Main Client-Side Scripts - Midhun Pencil Portraits
 
+// On page refresh from anywhere, scroll to the bottom of the page
+(function () {
+  const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+  const isReload =
+    (navEntries && navEntries[0] && navEntries[0].type === 'reload') ||
+    (performance.navigation && performance.navigation.type === 1);
+
+  if (isReload) {
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+    window.addEventListener('load', () => {
+      window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'auto' });
+    });
+  }
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
+  // Light / Dark Mode Toggle
+  const themeToggleBtn = document.getElementById('themeToggleBtn');
+  const themeToggleIcon = document.getElementById('themeToggleIcon');
+
+  const syncThemeToggleUi = (isLight) => {
+    if (!themeToggleBtn || !themeToggleIcon) return;
+    themeToggleIcon.className = isLight ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+    themeToggleBtn.setAttribute('title', isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode');
+    themeToggleBtn.setAttribute('aria-pressed', String(isLight));
+  };
+
+  syncThemeToggleUi(document.documentElement.getAttribute('data-theme') === 'light');
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+      const currentlyLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const nextLight = !currentlyLight;
+      if (nextLight) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      try {
+        localStorage.setItem('studio_theme', nextLight ? 'light' : 'dark');
+      } catch (e) {}
+      syncThemeToggleUi(nextLight);
+    });
+  }
+
   // Mobile Navigation Toggle
   const mobileBtn = document.getElementById('mobileMenuBtn');
   const navMenu = document.getElementById('navMenu');
@@ -43,68 +89,80 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Active Navbar Link Tracking (handles /, /#gallery, /#pricing, /#process, /#about)
-  if (navMenu && window.location.pathname === '/') {
+  // Smooth Sliding Navbar Indicator (including smooth cross-page glide)
+  if (navMenu) {
     const navLinks = Array.from(navMenu.querySelectorAll('.nav-link'));
-    const sectionIds = ['gallery', 'pricing', 'process', 'about'];
-    let clickLockUntil = 0;
+    const navIndicator = document.getElementById('navIndicator');
 
-    const setActiveNav = (targetHref) => {
-      navLinks.forEach((link) => {
-        const href = link.getAttribute('href');
-        link.classList.toggle('active', href === targetHref);
-      });
-    };
-
-    const updateActiveFromHash = () => {
-      const hash = window.location.hash;
-      if (hash && sectionIds.includes(hash.slice(1))) {
-        setActiveNav(`/${hash}`);
-      } else {
-        setActiveNav('/');
+    const moveIndicatorTo = (linkEl, instant = false) => {
+      if (!navIndicator || !linkEl || window.innerWidth <= 1024) {
+        if (navIndicator) navIndicator.style.opacity = '0';
+        return;
+      }
+      if (instant) {
+        navIndicator.style.transition = 'none';
+      }
+      navIndicator.style.width = `${linkEl.offsetWidth}px`;
+      navIndicator.style.transform = `translate3d(${linkEl.offsetLeft}px, 0, 0)`;
+      navIndicator.style.opacity = '1';
+      if (instant) {
+        navIndicator.getBoundingClientRect();
+        navIndicator.style.transition = '';
       }
     };
 
-    updateActiveFromHash();
+    const syncIndicatorToActive = () => {
+      const activeEl = navMenu.querySelector('.nav-link.active');
+      if (activeEl) {
+        moveIndicatorTo(activeEl);
+      } else if (navIndicator) {
+        navIndicator.style.opacity = '0';
+      }
+    };
 
+    // Initialize from previous page's indicator position so navigation glides smoothly
+    const activeElOnLoad = navMenu.querySelector('.nav-link.active');
+    if (navIndicator && activeElOnLoad && window.innerWidth > 1024) {
+      let prevPos = null;
+      try {
+        const raw = sessionStorage.getItem('prevNavIndicator');
+        if (raw) {
+          prevPos = JSON.parse(raw);
+          sessionStorage.removeItem('prevNavIndicator');
+        }
+      } catch (e) {}
+
+      if (prevPos && typeof prevPos.left === 'number' && typeof prevPos.width === 'number') {
+        navIndicator.style.transition = 'none';
+        navIndicator.style.width = `${prevPos.width}px`;
+        navIndicator.style.transform = `translate3d(${prevPos.left}px, 0, 0)`;
+        navIndicator.style.opacity = '1';
+        navIndicator.getBoundingClientRect();
+        navIndicator.style.transition = '';
+        window.requestAnimationFrame(() => moveIndicatorTo(activeElOnLoad));
+      } else {
+        moveIndicatorTo(activeElOnLoad, true);
+      }
+    }
+
+    // Hover preview glide & smooth return + save position on click for next page glide
     navLinks.forEach((link) => {
+      link.addEventListener('mouseenter', () => moveIndicatorTo(link));
       link.addEventListener('click', () => {
-        const href = link.getAttribute('href');
-        if (href === '/' || (href && href.startsWith('/#'))) {
-          clickLockUntil = Date.now() + 750;
-          setActiveNav(href);
-        }
+        const currentActive = navMenu.querySelector('.nav-link.active') || link;
+        try {
+          sessionStorage.setItem(
+            'prevNavIndicator',
+            JSON.stringify({ left: currentActive.offsetLeft, width: currentActive.offsetWidth })
+          );
+        } catch (e) {}
       });
     });
-
-    window.addEventListener('hashchange', () => {
-      clickLockUntil = Date.now() + 750;
-      updateActiveFromHash();
-    });
-
-    let scrollTicking = false;
-    window.addEventListener('scroll', () => {
-      if (Date.now() < clickLockUntil || scrollTicking) return;
-      scrollTicking = true;
-      window.requestAnimationFrame(() => {
-        scrollTicking = false;
-        const headerOffset = 140;
-        let currentHref = '/';
-
-        const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
-        if (nearBottom && document.getElementById('about')) {
-          currentHref = '/#about';
-        } else {
-          for (const id of sectionIds) {
-            const el = document.getElementById(id);
-            if (el && el.getBoundingClientRect().top <= headerOffset) {
-              currentHref = `/#${id}`;
-            }
-          }
-        }
-        setActiveNav(currentHref);
-      });
-    }, { passive: true });
+    navMenu.addEventListener('mouseleave', syncIndicatorToActive);
+    window.addEventListener('resize', syncIndicatorToActive);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncIndicatorToActive);
+    }
   }
 
   // Close modal when clicking backdrop or close button

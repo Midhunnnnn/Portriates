@@ -26,6 +26,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (method === 'Card' && cardBody) cardBody.style.display = 'block';
       if (method === 'NetBanking' && netbankingBody) netbankingBody.style.display = 'block';
       if (method === 'COD' && codBody) codBody.style.display = 'block';
+
+      if (method !== 'COD') {
+        showMaintenancePopup();
+      }
     });
   });
 
@@ -43,12 +47,63 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Handle Form Submission with Simulated Verification
+  // Payment Maintenance Modal Helpers
+  const maintModal = document.getElementById('paymentMaintenanceModal');
+  const maintCloseBtn = document.getElementById('pmMaintCloseBtn');
+  const maintDismissBtn = document.getElementById('btnDismissMaint');
+  const switchToCodBtn = document.getElementById('btnSwitchToCod');
+  const verifyUpiBtn = document.getElementById('btnVerifyUpi');
+
+  const showMaintenancePopup = () => {
+    if (maintModal) {
+      maintModal.classList.add('show');
+    } else {
+      alert('Please select Cash on Delivery for now. Online payment gateways are currently under maintenance.');
+    }
+  };
+
+  const hideMaintenancePopup = () => {
+    if (maintModal) maintModal.classList.remove('show');
+  };
+
+  if (maintCloseBtn) maintCloseBtn.addEventListener('click', hideMaintenancePopup);
+  if (maintDismissBtn) maintDismissBtn.addEventListener('click', hideMaintenancePopup);
+  if (maintModal) {
+    maintModal.addEventListener('click', (e) => {
+      if (e.target === maintModal) hideMaintenancePopup();
+    });
+  }
+
+  if (verifyUpiBtn) {
+    verifyUpiBtn.addEventListener('click', showMaintenancePopup);
+  }
+
+  if (switchToCodBtn) {
+    switchToCodBtn.addEventListener('click', () => {
+      const codOption = document.querySelector('.payment-method-option[data-method="COD"]');
+      const codRadio = codOption ? codOption.querySelector('input[type="radio"]') : null;
+      if (codRadio) {
+        codRadio.checked = true;
+        codRadio.dispatchEvent(new Event('change'));
+        codOption.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      hideMaintenancePopup();
+    });
+  }
+
+  // Handle Form Submission with COD-Only Maintenance Guard
   const checkoutForm = document.getElementById('checkoutPaymentForm');
   const payBtn = document.getElementById('btnPayNow');
 
   if (checkoutForm && payBtn) {
     checkoutForm.addEventListener('submit', (e) => {
+      const selectedMethod = checkoutForm.querySelector('input[name="payment_method"]:checked');
+      if (!selectedMethod || !selectedMethod.value.includes('Cash on Delivery')) {
+        e.preventDefault();
+        showMaintenancePopup();
+        return;
+      }
+
       // Validate recipient name and phone
       const name = document.getElementById('customer_name').value.trim();
       const phone = document.getElementById('customer_phone').value.trim();

@@ -167,4 +167,47 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initial calculation run
   updateOrderPricing();
+
+  // Strict Numeric Input Sanitization & Order Form Validation
+  const phoneInput = document.getElementById('customer_phone');
+  const pincodeInput = document.getElementById('pincode');
+  const emailInput = document.getElementById('customer_email');
+
+  if (phoneInput) {
+    phoneInput.addEventListener('input', () => {
+      phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 10);
+      phoneInput.setCustomValidity('');
+    });
+  }
+
+  if (pincodeInput) {
+    pincodeInput.addEventListener('input', () => {
+      pincodeInput.value = pincodeInput.value.replace(/\D/g, '').slice(0, 6);
+      pincodeInput.setCustomValidity('');
+    });
+  }
+
+  if (emailInput) {
+    emailInput.addEventListener('input', () => emailInput.setCustomValidity(''));
+  }
+
+  orderForm.addEventListener('submit', (e) => {
+    if (emailInput && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(emailInput.value.trim())) {
+      emailInput.setCustomValidity('Please enter a valid email address (e.g. name@example.com).');
+      emailInput.reportValidity();
+      e.preventDefault();
+      return;
+    }
+    if (phoneInput && !/^\d{10}$/.test(phoneInput.value.trim())) {
+      phoneInput.setCustomValidity('Phone number must be exactly 10 digits.');
+      phoneInput.reportValidity();
+      e.preventDefault();
+      return;
+    }
+    if (pincodeInput && !/^\d{6}$/.test(pincodeInput.value.trim())) {
+      pincodeInput.setCustomValidity('Postal pincode must be exactly 6 digits.');
+      pincodeInput.reportValidity();
+      e.preventDefault();
+    }
+  });
 });

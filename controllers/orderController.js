@@ -112,11 +112,51 @@ exports.postGiveOrder = async (req, res) => {
       });
     }
 
-    if (!customer_name || !customer_email || !customer_phone || !shipping_address || !city || !pincode) {
+    if (!customer_name || !customer_email || !customer_phone || !shipping_address || !city || !state || !pincode) {
       return res.render('orders/give-order', {
         pageTitle: 'Commission a Custom Pencil Portrait',
         userDetails: req.body,
         error: 'Please complete all recipient and delivery address details.',
+        preselectedSize: portrait_size,
+        preselectedMedium: portrait_medium
+      });
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(customer_email.trim())) {
+      return res.render('orders/give-order', {
+        pageTitle: 'Commission a Custom Pencil Portrait',
+        userDetails: req.body,
+        error: 'Please enter a valid email address (e.g. name@example.com).',
+        preselectedSize: portrait_size,
+        preselectedMedium: portrait_medium
+      });
+    }
+
+    if (!/^\d{10}$/.test(customer_phone.trim())) {
+      return res.render('orders/give-order', {
+        pageTitle: 'Commission a Custom Pencil Portrait',
+        userDetails: req.body,
+        error: 'Phone number must be exactly 10 digits.',
+        preselectedSize: portrait_size,
+        preselectedMedium: portrait_medium
+      });
+    }
+
+    if (!/^\d{6}$/.test(pincode.trim())) {
+      return res.render('orders/give-order', {
+        pageTitle: 'Commission a Custom Pencil Portrait',
+        userDetails: req.body,
+        error: 'Postal pincode must be exactly 6 digits.',
+        preselectedSize: portrait_size,
+        preselectedMedium: portrait_medium
+      });
+    }
+
+    if (shipping_address.trim().length < 8) {
+      return res.render('orders/give-order', {
+        pageTitle: 'Commission a Custom Pencil Portrait',
+        userDetails: req.body,
+        error: 'Please enter a complete street address (at least 8 characters).',
         preselectedSize: portrait_size,
         preselectedMedium: portrait_medium
       });

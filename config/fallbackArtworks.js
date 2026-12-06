@@ -43,12 +43,12 @@ const FALLBACK_ARTWORKS = [
   {
     _id: '6ae0bd805777dc83b07d75cc',
     id: '6ae0bd805777dc83b07d75cc',
-    title: 'An Uncomplete drawing of a Cutie..',
+    title: 'An Ufinished drawing of a Cutie..',
     category: 'Hyper-Realistic',
     medium: 'Graphite 2B-8B & Eraser Sculpting',
     size: 'A3 (11.7 x 16.5 in)',
     price: 1300,
-    description: 'Detailed fur rendering technique bringing warmth and soul into an authentic hand-drawn  tribute.',
+    description: 'Detailed rendering technique bringing warmth and soul into an authentic hand-drawn tribute.',
     image_url: 'https://res.cloudinary.com/gwm7gsv8/image/upload/v1794322731/midhun-portraits/artworks/artwork-6ae0bd805777dc83b07d75cc.jpg',
     featured: 1,
     created_at: '2026-10-27T15:04:32.907Z'
@@ -74,7 +74,7 @@ const FALLBACK_ARTWORKS = [
     medium: 'Charcoal & Graphite on Brustro 250 GSM',
     size: 'A3 (11.7 x 16.5 in)',
     price: 1300,
-    description: 'Commemorative couple portrait created from wedding ceremony photograph with romantic soft charcoal gradients.',
+    description: 'Portrait created from photograph with soft charcoal gradients.',
     image_url: 'https://res.cloudinary.com/gwm7gsv8/image/upload/v1794322756/midhun-portraits/artworks/artwork-6ae0bd805777dc83b07d75ca.jpg',
     featured: 1,
     created_at: '2026-10-27T15:04:32.903Z'

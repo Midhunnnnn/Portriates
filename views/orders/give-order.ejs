@@ -215,6 +215,10 @@
                   class="form-control" 
                   value="<%= userDetails.name %>" 
                   placeholder="Recipient's Name" 
+                  minlength="2"
+                  maxlength="80"
+                  pattern="[A-Za-z\s.'-]{2,80}"
+                  title="Please enter a valid full name (at least 2 letters)"
                   required
                 >
               </div>
@@ -228,6 +232,8 @@
                   class="form-control" 
                   value="<%= userDetails.email %>" 
                   placeholder="name@example.com" 
+                  pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}"
+                  title="Please enter a valid email address (e.g. name@example.com)"
                   required
                 >
               </div>
@@ -235,20 +241,25 @@
 
             <div class="form-row">
               <div class="form-group col-half">
-                <label for="customer_phone" class="form-label">Phone / WhatsApp Number *</label>
+                <label for="customer_phone" class="form-label">Phone / WhatsApp Number (10 Digits) *</label>
                 <input 
                   type="tel" 
                   id="customer_phone" 
                   name="customer_phone" 
                   class="form-control" 
                   value="<%= userDetails.phone %>" 
-                  placeholder="+91 98765 43210" 
+                  placeholder="10-digit mobile number" 
+                  inputmode="numeric"
+                  minlength="10"
+                  maxlength="10"
+                  pattern="[0-9]{10}"
+                  title="Phone number must be exactly 10 digits"
                   required
                 >
               </div>
 
               <div class="form-group col-half">
-                <label for="pincode" class="form-label">Postal Pincode *</label>
+                <label for="pincode" class="form-label">Postal Pincode (6 Digits) *</label>
                 <input 
                   type="text" 
                   id="pincode" 
@@ -256,6 +267,11 @@
                   class="form-control" 
                   value="<%= userDetails.pincode %>" 
                   placeholder="e.g. 682001" 
+                  inputmode="numeric"
+                  minlength="6"
+                  maxlength="6"
+                  pattern="[0-9]{6}"
+                  title="Postal pincode must be exactly 6 digits"
                   required
                 >
               </div>
@@ -269,6 +285,8 @@
                 rows="2" 
                 class="form-control" 
                 placeholder="Building Name, House Number, Road, Landmark..." 
+                minlength="8"
+                maxlength="300"
                 required
               ><%= userDetails.address %></textarea>
             </div>
@@ -283,6 +301,10 @@
                   class="form-control" 
                   value="<%= userDetails.city %>" 
                   placeholder="City" 
+                  minlength="2"
+                  maxlength="60"
+                  pattern="[A-Za-z\s.'-]{2,60}"
+                  title="Please enter a valid city or town name"
                   required
                 >
               </div>
@@ -296,6 +318,10 @@
                   class="form-control" 
                   value="<%= userDetails.state %>" 
                   placeholder="State" 
+                  minlength="2"
+                  maxlength="60"
+                  pattern="[A-Za-z\s.'-]{2,60}"
+                  title="Please enter a valid state name"
                   required
                 >
               </div>

@@ -45,6 +45,14 @@ exports.postProcessPayment = async (req, res) => {
       return res.status(404).send('Order not found');
     }
 
+    if (!payment_method || !payment_method.includes('Cash on Delivery')) {
+      return res.redirect(
+        `/payment/checkout/${orderNumber}?error=${encodeURIComponent(
+          'Please select Cash on Delivery for now. Online payment gateways are currently under maintenance.'
+        )}`
+      );
+    }
+
     if (customer_name && shipping_address && city && pincode) {
       order.customer_name = customer_name.trim();
       order.customer_phone = customer_phone ? customer_phone.trim() : order.customer_phone;
@@ -85,6 +93,9 @@ exports.postProcessPayment = async (req, res) => {
       })
     ]);
 
+    if (paymentStatus === 'Pending (COD)') {
+      return res.redirect(`/billing/receipt/${order.order_number}`);
+    }
     res.redirect(`/billing/receipt/${order.order_number}?success=Payment verified! Your commission is in artist queue.`);
   } catch (err) {
     console.error('Error processing payment in MongoDB:', err);

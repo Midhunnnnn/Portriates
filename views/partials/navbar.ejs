@@ -3,7 +3,7 @@
     <!-- Brand Logo -->
     <a href="/" class="brand-logo">
       <div class="logo-icon">
-        <i class="fa-solid fa-pen-nib"></i>
+        <img src="/images/logo-m.png" alt="Midhun Pencil Portraits Logo" class="brand-logo-img">
       </div>
       <div class="logo-text">
         <span class="brand-title">MIDHUN</span>
@@ -14,16 +14,17 @@
     <!-- Navigation Links -->
     <nav class="nav-menu" id="navMenu">
       <a href="/" class="nav-link <%= typeof path !== 'undefined' && path === '/' ? 'active' : '' %>">Home</a>
-      <a href="/#gallery" class="nav-link">Gallery</a>
-      <a href="/#pricing" class="nav-link">Pricing</a>
-      <a href="/#process" class="nav-link">Art Process</a>
-      <a href="/#about" class="nav-link">Artist</a>
+      <a href="/gallery" class="nav-link <%= typeof path !== 'undefined' && path.startsWith('/gallery') ? 'active' : '' %>">Gallery</a>
+      <a href="/pricing" class="nav-link <%= typeof path !== 'undefined' && path.startsWith('/pricing') ? 'active' : '' %>">Pricing</a>
+      <a href="/process" class="nav-link <%= typeof path !== 'undefined' && path.startsWith('/process') ? 'active' : '' %>">Art Process</a>
+      <a href="/artist" class="nav-link <%= typeof path !== 'undefined' && path.startsWith('/artist') ? 'active' : '' %>">Artist</a>
 
       <% if (typeof currentUser !== 'undefined' && currentUser) { %>
         <a href="/orders/my-orders" class="nav-link <%= typeof path !== 'undefined' && path.startsWith('/orders/my-orders') ? 'active' : '' %>">
           <i class="fa-solid fa-box-archive"></i> My Orders
         </a>
       <% } %>
+      <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
     </nav>
 
     <!-- Header Actions (CTA + Auth) -->
@@ -71,10 +72,14 @@
         </div>
       <% } else { %>
         <div class="auth-buttons">
-          <a href="/auth/login" class="nav-auth-link">Sign In</a>
-          <a href="/auth/register" class="btn btn-sm btn-outline-light">Sign Up</a>
+          <a href="/auth/login" class="btn btn-sm btn-outline-light">Sign In</a>
         </div>
       <% } %>
+
+      <!-- Light / Dark Mode Toggle -->
+      <button type="button" class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Light and Dark Mode" title="Switch to Light Mode">
+        <i class="fa-solid fa-sun" id="themeToggleIcon"></i>
+      </button>
 
       <!-- Mobile Hamburger Toggle -->
       <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation">

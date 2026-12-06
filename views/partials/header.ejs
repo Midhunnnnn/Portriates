@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= typeof pageTitle !== 'undefined' ? pageTitle : 'Midhun Pencil Portraits | Handcrafted Fine Art' %></title>
+  <link rel="icon" type="image/png" href="/images/logo-m.png">
   
   <!-- Google Fonts: Cormorant Garamond, Cinzel & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,6 +14,19 @@
   <!-- FontAwesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   
+  <!-- Early Theme Init (prevents flash on reload) -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('studio_theme') === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Studio Main Stylesheet -->
   <link rel="stylesheet" href="/css/style.css">
 </head>

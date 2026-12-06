@@ -1,0 +1,89 @@
+<%- include('partials/header') %>
+  <%- include('partials/navbar') %>
+
+    <main class="main-content">
+      <%- include('partials/alerts') %>
+
+        <!-- PORTFOLIO SHOWCASE GALLERY -->
+        <section class="gallery-section" id="gallery">
+          <div class="container">
+            <div class="section-header text-center">
+              <span class="section-tag">ARCHIVAL PORTFOLIO</span>
+              <h2 class="section-title">Masterpiece Pencil Portraits</h2>
+              <p class="section-subtitle">Browse through handcrafted portraits across various subjects, media, and
+                dimensions.</p>
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="filter-pills-wrap">
+              <% categories.forEach(cat=> { %>
+                <a href="/gallery?category=<%= encodeURIComponent(cat.id) %>"
+                  class="filter-pill <%= selectedCategory === cat.id ? 'active' : '' %>">
+                  <%= cat.name %>
+                </a>
+                <% }) %>
+            </div>
+
+            <!-- Artworks Grid -->
+            <div class="artworks-grid">
+              <% if (artworks && artworks.length> 0) { %>
+                <% artworks.forEach(art=> { %>
+                  <div class="art-card" data-id="<%= art.id %>">
+                    <div class="art-media-wrapper">
+                      <img src="<%= art.image_url %>" alt="<%= art.title %>" class="art-img" loading="lazy">
+                      <div class="art-overlay">
+                        <button class="btn-quick-view" onclick="openArtworkModal('<%= art._id %>')"
+                          title="Inspect Detailing">
+                          <i class="fa-solid fa-magnifying-glass-plus"></i> View Detailing
+                        </button>
+                        <a href="/orders/give-order?medium=<%= encodeURIComponent(art.medium) %>&size=<%= encodeURIComponent(art.size) %>"
+                          class="btn-commission-similar">
+                          <i class="fa-solid fa-paintbrush"></i> Commission Similar
+                        </a>
+                      </div>
+                      <div class="art-category-tag">
+                        <%= art.category %>
+                      </div>
+                    </div>
+
+                    <div class="art-details">
+                      <h3 class="art-title">
+                        <%= art.title %>
+                      </h3>
+                      <div class="art-specs">
+                        <span><i class="fa-solid fa-pencil"></i>
+                          <%= art.medium %>
+                        </span>
+                        <span><i class="fa-solid fa-ruler-combined"></i>
+                          <%= art.size %>
+                        </span>
+                      </div>
+                      <p class="art-desc">
+                        <%= art.description %>
+                      </p>
+                      <div class="art-footer">
+                        <div class="art-price-wrap">
+                          <small>Commission starting at</small>
+                          <span class="art-price">₹<%= art.price.toLocaleString('en-IN') %></span>
+                        </div>
+                        <a href="/orders/give-order?size=<%= encodeURIComponent(art.size) %>"
+                          class="btn btn-sm btn-outline-gold">
+                          Order This Style
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <% }) %>
+                    <% } else { %>
+                      <div class="no-artworks-found">
+                        <i class="fa-solid fa-paintbrush"></i>
+                        <p>No pencil portraits found in this category right now.</p>
+                        <a href="/gallery" class="btn btn-sm btn-outline-light">Show All Artworks</a>
+                      </div>
+                      <% } %>
+            </div>
+          </div>
+        </section>
+    </main>
+
+    <%- include('partials/footer') %>
