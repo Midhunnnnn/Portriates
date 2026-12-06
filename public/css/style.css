@@ -10,28 +10,28 @@
   --bg-card-hover: #232934;
   --bg-input: #12151b;
   
-  --gold-primary: #d4af37;
-  --gold-light: #f3d068;
-  --gold-dark: #aa8520;
-  --gold-glow: rgba(212, 175, 55, 0.25);
+  --gold-primary: #c6a45c;
+  --gold-light: #dec387;
+  --gold-dark: #967536;
+  --gold-glow: rgba(198, 164, 92, 0.22);
   
   --text-main: #f1f5f9;
   --text-muted: #94a3b8;
   --text-dim: #64748b;
   
   --border-subtle: #272f3d;
-  --border-focus: #d4af37;
+  --border-focus: #c6a45c;
   
   --accent-success: #10b981;
   --accent-danger: #ef4444;
-  --accent-warning: #f59e0b;
+  --accent-warning: #c99846;
   
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-display: 'Cinzel', serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   
   --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(255, 255, 255, 0.05);
-  --shadow-gold: 0 8px 24px -4px rgba(212, 175, 55, 0.3);
+  --shadow-gold: 0 8px 24px -4px rgba(198, 164, 92, 0.28);
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
@@ -131,17 +131,17 @@ a:hover {
 }
 
 .btn-gold {
-  background: linear-gradient(135deg, #d4af37, #b88f28);
-  color: #000000;
+  background: linear-gradient(135deg, #d2b371 0%, #b48d44 55%, #967536 100%);
+  color: #0d0f12;
   border: none;
   box-shadow: var(--shadow-gold);
 }
 
 .btn-gold:hover {
-  background: linear-gradient(135deg, #f3d068, #d4af37);
-  color: #000000;
+  background: linear-gradient(135deg, #e1c88e 0%, #c6a45c 60%, #a88442 100%);
+  color: #0d0f12;
   transform: translateY(-2px);
-  box-shadow: 0 12px 28px -4px rgba(212, 175, 55, 0.45);
+  box-shadow: 0 12px 28px -4px rgba(198, 164, 92, 0.4);
 }
 
 .btn-outline-gold {
@@ -185,9 +185,9 @@ a:hover {
 }
 
 @keyframes pulseGlow {
-  0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.5); }
-  70% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(198, 164, 92, 0.5); }
+  70% { box-shadow: 0 0 0 12px rgba(198, 164, 92, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(198, 164, 92, 0); }
 }
 
 /* ==========================================================================
@@ -483,7 +483,7 @@ a:hover {
   left: 30%;
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.08) 0%, rgba(13, 15, 18, 0) 70%);
+  background: radial-gradient(circle, rgba(198, 164, 92, 0.08) 0%, rgba(13, 15, 18, 0) 70%);
   pointer-events: none;
 }
 
@@ -502,8 +502,8 @@ a:hover {
   align-items: center;
   gap: 8px;
   padding: 6px 14px;
-  background: rgba(212, 175, 55, 0.1);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: rgba(198, 164, 92, 0.1);
+  border: 1px solid rgba(198, 164, 92, 0.25);
   border-radius: var(--radius-full);
   color: var(--gold-light);
   font-size: 12px;
@@ -572,7 +572,7 @@ a:hover {
   background: #111419;
   padding: 16px;
   border-radius: var(--radius-md);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 20px 2px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 20px 2px rgba(198, 164, 92, 0.15);
   border: 1px solid var(--border-subtle);
 }
 
@@ -759,7 +759,7 @@ a:hover {
 
 .art-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(212, 175, 55, 0.4);
+  border-color: rgba(198, 164, 92, 0.4);
   box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.7);
 }
 
@@ -836,7 +836,7 @@ a:hover {
 }
 
 .btn-commission-similar {
-  background: rgba(212, 175, 55, 0.25);
+  background: rgba(198, 164, 92, 0.25);
   color: #ffffff;
   border: 1px solid var(--gold-primary);
 }
@@ -918,14 +918,14 @@ a:hover {
 }
 
 .pricing-card:hover {
-  border-color: rgba(212, 175, 55, 0.3);
+  border-color: rgba(198, 164, 92, 0.3);
   transform: translateY(-4px);
 }
 
 .featured-pricing {
   border-color: var(--gold-primary);
   background: linear-gradient(180deg, #1c222b, #15181f);
-  box-shadow: 0 15px 35px -5px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 15px 35px -5px rgba(198, 164, 92, 0.15);
   transform: scale(1.04);
 }
 
@@ -936,7 +936,7 @@ a:hover {
   font-weight: 700;
   letter-spacing: 1px;
   color: var(--gold-light);
-  background: rgba(212, 175, 55, 0.1);
+  background: rgba(198, 164, 92, 0.1);
   padding: 4px 10px;
   border-radius: var(--radius-full);
   margin-bottom: 14px;
@@ -1025,7 +1025,7 @@ a:hover {
 }
 
 .process-card:hover {
-  border-color: rgba(212, 175, 55, 0.4);
+  border-color: rgba(198, 164, 92, 0.4);
   transform: translateY(-4px);
 }
 
@@ -1033,7 +1033,7 @@ a:hover {
   font-family: var(--font-display);
   font-size: 42px;
   font-weight: 800;
-  color: rgba(212, 175, 55, 0.15);
+  color: rgba(198, 164, 92, 0.15);
   line-height: 1;
   position: absolute;
   top: 16px;
@@ -1044,8 +1044,8 @@ a:hover {
   width: 50px;
   height: 50px;
   border-radius: var(--radius-sm);
-  background: rgba(212, 175, 55, 0.1);
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  background: rgba(198, 164, 92, 0.1);
+  border: 1px solid rgba(198, 164, 92, 0.2);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1176,7 +1176,7 @@ a:hover {
 .form-control:focus {
   outline: none;
   border-color: var(--gold-primary);
-  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+  box-shadow: 0 0 0 3px rgba(198, 164, 92, 0.15);
 }
 
 textarea.form-control {
@@ -1221,7 +1221,7 @@ textarea.form-control {
 
 .radio-card input[type="radio"]:checked + .radio-card-content {
   border-color: var(--gold-primary);
-  background: rgba(212, 175, 55, 0.08);
+  background: rgba(198, 164, 92, 0.08);
   box-shadow: 0 0 0 1px var(--gold-primary);
 }
 
@@ -1334,7 +1334,7 @@ textarea.form-control {
 
 .upload-dropzone:hover, .upload-dropzone.dragover {
   border-color: var(--gold-primary);
-  background: rgba(212, 175, 55, 0.05);
+  background: rgba(198, 164, 92, 0.05);
 }
 
 .file-input-hidden {
@@ -1350,7 +1350,7 @@ textarea.form-control {
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: rgba(212, 175, 55, 0.1);
+  background: rgba(198, 164, 92, 0.1);
   color: var(--gold-primary);
   font-size: 24px;
   display: flex;
@@ -1586,7 +1586,7 @@ textarea.form-control {
 
 .badge-address-edit {
   font-size: 11px;
-  background: rgba(212, 175, 55, 0.15);
+  background: rgba(198, 164, 92, 0.15);
   color: var(--gold-primary);
   padding: 3px 8px;
   border-radius: 4px;
@@ -1616,7 +1616,7 @@ textarea.form-control {
 
 .payment-method-option.active {
   border-color: var(--gold-primary);
-  background: rgba(212, 175, 55, 0.04);
+  background: rgba(198, 164, 92, 0.04);
 }
 
 .pm-header {
@@ -2195,7 +2195,7 @@ textarea.form-control {
 }
 
 .admin-auth-card {
-  border-color: rgba(212, 175, 55, 0.4);
+  border-color: rgba(198, 164, 92, 0.4);
 }
 
 .auth-header {
@@ -2206,8 +2206,8 @@ textarea.form-control {
 .auth-icon-circle {
   width: 56px;
   height: 56px;
-  background: rgba(212, 175, 55, 0.1);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: rgba(198, 164, 92, 0.1);
+  border: 1px solid rgba(198, 164, 92, 0.25);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -2228,8 +2228,8 @@ textarea.form-control {
 }
 
 .admin-notice-box {
-  background: rgba(212, 175, 55, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: rgba(198, 164, 92, 0.08);
+  border: 1px solid rgba(198, 164, 92, 0.25);
   border-radius: var(--radius-sm);
   padding: 12px 16px;
   margin-bottom: 20px;
@@ -2356,9 +2356,9 @@ textarea.form-control {
   flex-shrink: 0;
 }
 
-.bg-gold-glow { background: rgba(212, 175, 55, 0.12); color: var(--gold-primary); }
+.bg-gold-glow { background: rgba(198, 164, 92, 0.12); color: var(--gold-primary); }
 .bg-green-glow { background: rgba(16, 185, 129, 0.12); color: #10b981; }
-.bg-amber-glow { background: rgba(245, 158, 11, 0.12); color: #f59e0b; }
+.bg-amber-glow { background: rgba(201, 152, 70, 0.12); color: #c99846; }
 .bg-blue-glow { background: rgba(59, 130, 246, 0.12); color: #60a5fa; }
 
 .metric-label {
@@ -2848,7 +2848,7 @@ textarea.form-control {
   width: 70px;
   height: 70px;
   border-radius: 50%;
-  background: rgba(212, 175, 55, 0.1);
+  background: rgba(198, 164, 92, 0.1);
   color: var(--gold-primary);
   font-size: 28px;
   display: flex;
@@ -2964,7 +2964,7 @@ textarea.form-control {
   gap: 6px;
   font-size: 11px;
   color: var(--gold-primary);
-  background: rgba(212, 175, 55, 0.08);
+  background: rgba(198, 164, 92, 0.08);
   padding: 4px 10px;
   border-radius: var(--radius-full);
 }
